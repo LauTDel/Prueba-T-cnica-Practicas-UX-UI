@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiosco Outsourcing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Boogaloo&family=Cardo:ital,wght@0,400;0,700;1,400&family=Creepster&family=Gluten:wght@100..900&family=Merienda:wght@300..900&family=Michroma&family=Simonetta:ital,wght@0,400;0,900;1,400;1,900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== ESTILOS ===== */
+    /* Kiosco Outsourcing - 1080x1920 */
+    :root {
+      --red: #E4002B;
+      --dark: #4A4A4A;
+      --bg: #EFECEB;
+      --inp: #DCDCDC;
+      --font-title: 'Michroma', sans-serif;
+      --font-body: 'Baloo 2', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: #222;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--dark);
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #stage {
+      width: 1080px;
+      height: 1920px;
+      flex: none;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      transform-origin: center;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      background: var(--bg);
+    }
+
+    .screen.active {
+      display: block;
+      animation: in .25s;
+    }
+
+    @keyframes in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* fondo con ondas */
+    #home {
+      background: radial-gradient(ellipse at 90% 40%, #F7F7F7, transparent 55%), radial-gradient(ellipse at 10% 90%, #E2E2E2, transparent 60%), linear-gradient(160deg, #E2E2E2, #F7F7F7 60%, #E2E2E2);
+    }
+
+    #home::before {
+      content: "";
+      position: absolute;
+      inset: 150px -200px auto;
+      height: 1500px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .7);
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .logo-big {
+      position: absolute;
+      top: 320px;
+      width: 100%;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .logo-big img.logo {
+      width: 680px;
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+    }
+
+    .home-btns {
+      position: absolute;
+      top: 860px;
+      left: 230px;
+      width: 624px;
+      display: flex;
+      flex-direction: column;
+      gap: 110px;
+      z-index: 2;
+    }
+
+    /* header interno */
+    .hdr {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(120deg, #D6D6D6, #F2F2F2 60%, #E4E4E4);
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hdr::after {
+      content: "";
+      position: absolute;
+      right: -250px;
+      top: -300px;
+      width: 900px;
+      height: 700px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, .8);
+      pointer-events: none;
+    }
+
+    .hdr img.logo {
+      width: 420px;
+      max-height: 165px;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+    }
+
+    .back {
+      position: absolute;
+      left: 34px;
+      top: 28px;
+      width: 76px;
+      height: 76px;
+      border: 0;
+      border-radius: 20px;
+      background: var(--red);
+      color: #fff;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .back svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .inner {
+      padding: 240px 65px 0;
+    }
+
+    h1 {
+      font: 700 36px var(--font-title);
+      color: var(--red);
+      text-align: center;
+      margin: 55px 0 35px;
+      letter-spacing: -0.5px;
+    }
+
+    .sub {
+      font-size: 26px;
+      margin: 25px 0 35px;
+      font-weight: 600;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 23px;
+      margin: 35px 40px;
+      font-weight: 500;
+    }
+
+    .note.left {
+      text-align: left;
+      margin-left: 0;
+    }
+
+    .fld {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font: 600 25px var(--font-body);
+      margin: 30px 0 12px;
+    }
+
+    .fld svg {
+      width: 70px;
+      height: 62px;
+      color: var(--dark);
+      flex: none;
+    }
+
+    .fld.lbl {
+      margin: 35px 0;
+    }
+
+    .inp {
+      display: block;
+      width: 100%;
+      height: 86px;
+      border-radius: 15px;
+      border: 1px solid var(--red);
+      background: var(--inp);
+      font: 600 32px var(--font-body);
+      padding: 0 28px;
+      color: #222;
+    }
+
+    .inp.focus {
+      box-shadow: 0 0 0 4px rgba(228, 0, 43, .35);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 38px 0;
+      width: 100%;
+    }
+
+    .row .fld {
+      margin: 0;
+      width: 340px;
+      min-width: 0;
+      flex: none;
+    }
+
+    /* Menú desplegable personalizado pequeño */
+    .row .csel {
+      flex: 0 0 310px;
+      width: 310px;
+      max-width: 310px;
+    }
+
+    .csel {
+      position: relative;
+      font-family: 'Baloo 2', sans-serif;
+    }
+
+    .csel-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 12px;
+      border: 1.5px solid var(--red);
+      background: #EDE3E5;
+      font: 600 19px 'Baloo 2', sans-serif;
+      padding: 0 42px 0 14px;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .csel-btn span {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .csel-btn svg {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      transition: transform .2s;
+    }
+
+    .csel.open .csel-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .csel-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid var(--red);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .22);
+      z-index: 35;
+      display: none;
+      overflow: hidden;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .csel.open .csel-menu {
+      display: block;
+    }
+
+    .csel-opt {
+      padding: 10px 14px;
+      font: 600 18px 'Baloo 2', sans-serif;
+      color: #222;
+      text-align: center;
+      cursor: pointer;
+      border-bottom: 1px solid #f0e6e8;
+    }
+
+    .csel-opt:last-child {
+      border-bottom: 0;
+    }
+
+    .csel-opt:hover,
+    .csel-opt.sel {
+      background: #F6D5DB;
+      color: var(--red);
+    }
+
+    /* Calendario personalizado contenido en pantalla */
+    .cal-wrap {
+      position: relative;
+      flex: 0 0 310px;
+      width: 310px;
+      max-width: 310px;
+      font-family: 'Baloo 2', sans-serif;
+    }
+
+    .cal-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 12px;
+      border: 1.5px solid var(--red);
+      background: #EDE3E5;
+      font: 600 19px 'Baloo 2', sans-serif;
+      padding: 0 42px 0 14px;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-btn svg {
+      position: absolute;
+      right: 10px;
+      top: 12px;
+      width: 24px;
+      height: 24px;
+      color: var(--red);
+      pointer-events: none;
+    }
+
+    .cal-pop {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 340px;
+      background: #fff;
+      border: 2px solid var(--red);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+      z-index: 45;
+      display: none;
+    }
+
+    .cal-wrap.open .cal-pop {
+      display: block;
+    }
+
+    .cal-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font: 700 19px 'Baloo 2', sans-serif;
+      color: var(--red);
+      text-transform: capitalize;
+    }
+
+    .cal-hdr button {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 10px;
+      background: #EDE3E5;
+      color: var(--red);
+      font: 700 20px 'Baloo 2', sans-serif;
+      cursor: pointer;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font: 700 14px 'Baloo 2', sans-serif;
+      color: #777;
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      height: 38px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      font: 600 16px 'Baloo 2', sans-serif;
+      color: #222;
+      cursor: pointer;
+    }
+
+    .cal-day:hover {
+      background: #F6D5DB;
+    }
+
+    .cal-day.on {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .cal-day.empty {
+      pointer-events: none;
+    }
+
+    .r2 .fld {
+      width: 340px;
+    }
+
+    /* botones */
+    .btn {
+      background: var(--red);
+      color: #fff;
+      border: 0;
+      border-radius: 20px;
+      min-height: 90px;
+      width: 470px;
+      font: 700 32px var(--font-title);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .btn:active,
+    .tile:active,
+    .pill:active {
+      transform: scale(.97);
+    }
+
+    .btn.dark {
+      background: var(--dark);
+      min-height: 170px;
+    }
+
+    .btn.big {
+      width: 100%;
+      min-height: 290px;
+    }
+
+    .icon-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      --bg: #E4002B;
+    }
+
+    .icon-btn svg {
+      width: 115px;
+      height: 95px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 50px;
+      margin-top: 40px;
+    }
+
+    .link {
+      display: block;
+      margin: 40px auto 0;
+      background: none;
+      border: 0;
+      font: 600 26px var(--font-body);
+      color: var(--dark);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Menú en dos hileras y último botón centrado */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 350px);
+      justify-content: center;
+      gap: 55px 90px;
+      padding: 35px 30px 0;
+    }
+
+    .grid .tile:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+
+    .tile {
+      width: 350px;
+      height: 310px;
+      border: 0;
+      border-radius: 36px;
+      background: var(--red);
+      color: #fff;
+      font: 700 22px var(--font-title);
+      line-height: 1.35;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 20px;
+      cursor: pointer;
+      --bg: #E4002B;
+    }
+
+    .tile svg {
+      width: 92px;
+      height: 84px;
+    }
+
+    /* docs */
+    .pair {
+      display: flex;
+      gap: 20px;
+      flex: 1;
+      max-width: 440px;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      width: 210px;
+      height: 80px;
+      border: 0;
+      border-radius: 18px;
+      background: #CC6A7A;
+      color: #fff;
+      font: 600 13px var(--font-title);
+      line-height: 1.3;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .pill.on {
+      background: var(--red);
+    }
+
+    /* bienestar */
+    .thumbs {
+      display: flex;
+      gap: 40px;
+      margin: 90px -10px 0;
+      padding: 0;
+    }
+
+    .thumbs button {
+      position: relative;
+      width: 210px;
+      height: 125px;
+      border: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, .3);
+      padding: 0;
+      opacity: .7;
+      cursor: pointer;
+    }
+
+    .thumbs button.on {
+      opacity: 1;
+      outline: 5px solid var(--red);
+    }
+
+    .thumbs .art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .thumbs span {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      color: #fff;
+      font: 700 15px var(--font-title);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .detail {
+      background: var(--dark);
+      border-radius: 50px;
+      padding: 36px 32px;
+      margin: 0 -18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+    }
+
+    .detail h2 {
+      font: 700 32px var(--font-title);
+      color: var(--red);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .detail h3 {
+      font: 700 24px var(--font-title);
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .detail p {
+      font-size: 27px;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .detail small {
+      display: block;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+
+    .dbody {
+      display: flex;
+      gap: 50px;
+      align-items: flex-start;
+    }
+
+    .dbody > div {
+      flex: 1;
+    }
+
+    .dbody .art {
+      width: 175px;
+      height: 175px;
+      flex: none;
+      border-radius: 12px;
+      margin-right: 20px;
+    }
+
+    /* listas */
+    .opt {
+      display: block;
+      width: 100%;
+      background: #E5DEDF;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 22px;
+      font: 700 28px var(--font-body);
+      text-align: left;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    .opt small {
+      display: block;
+      font-weight: 500;
+      font-size: 22px;
+      margin-top: 6px;
+    }
+
+    .opt.on {
+      border-color: var(--red);
+      background: #F6D5DB;
+    }
+
+    .q {
+      font: 700 27px var(--font-body);
+      margin: 22px 0 14px;
+    }
+
+    .scale {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .scale button {
+      flex: 1;
+      height: 88px;
+      border-radius: 18px;
+      border: 0;
+      background: #E5DEDF;
+      font: 700 30px var(--font-title);
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    .scale button.on {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* modal */
+    #modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(239, 236, 235, .65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    #modal.show {
+      display: flex;
+    }
+
+    .box {
+      width: 780px;
+      background: #DEDCDD;
+      border-radius: 40px;
+      padding: 75px 60px 65px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+    }
+
+    .box h2 {
+      font: 700 34px var(--font-title);
+      color: var(--red);
+      margin-bottom: 50px;
+    }
+
+    .box p {
+      font: 500 29px var(--font-body);
+      line-height: 1.4;
+      margin-bottom: 50px;
+    }
+
+    #mB {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    #mB .btn {
+      width: 470px;
+    }
+
+    /* teclado */
+    #kbd {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      background: #CFCBCA;
+      padding: 24px 20px 30px;
+      display: none;
+      z-index: 40;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, .3);
+    }
+
+    #kbd.show {
+      display: block;
+    }
+
+    #kbd .kr {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    #kbd button {
+      flex: 1;
+      max-width: 96px;
+      height: 100px;
+      border: 0;
+      border-radius: 14px;
+      background: #fff;
+      font: 700 38px var(--font-body);
+      color: var(--dark);
+      box-shadow: 0 3px 0 #999;
+      cursor: pointer;
+    }
+
+    #kbd button:active {
+      background: #f3c0c9;
+    }
+
+    #kbd button.w {
+      max-width: 300px;
+      flex: 3;
+    }
+
+    #kbd button.r {
+      background: var(--red);
+      color: #fff;
+    }
+
+    #kbd.num button {
+      max-width: 200px;
+    }
+
+    .screen.kbup {
+      padding-bottom: 620px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sprite de iconos SVG -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 64 64">
+        <path d="M24 14 10 28l14 14M10 28h28a14 14 0 0 1 0 28H26" fill="none" stroke="currentColor" stroke-width="5"
+          stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="12" cy="56" r="2.5" fill="currentColor" />
+        <circle cx="19" cy="56" r="2.5" fill="currentColor" />
+      </symbol>
+      <symbol id="i-visit" viewBox="0 0 64 64">
+        <circle cx="32" cy="9" r="6" fill="currentColor" />
+        <path
+          d="M22 20h20l4 16H18zM6 26h14v12H6zM44 26h14v12H44zM8 38h4v18H8zM52 38h4v18h-4zM24 40h4v16h-4zM36 40h4v16h-4z"
+          fill="currentColor" />
+      </symbol>
+      <symbol id="i-badge" viewBox="0 0 64 64">
+        <rect x="12" y="8" width="40" height="52" rx="4" fill="currentColor" />
+        <rect x="26" y="2" width="12" height="9" rx="4" fill="none" stroke="currentColor" stroke-width="3" />
+        <circle cx="32" cy="27" r="7" fill="var(--bg,#E4002B)" />
+        <path d="M20 44c0-9 24-9 24 0z" fill="var(--bg,#E4002B)" />
+        <rect x="22" y="48" width="20" height="3" fill="var(--bg,#E4002B)" />
+      </symbol>
+      <symbol id="i-idcheck" viewBox="0 0 64 64">
+        <rect x="2" y="8" width="52" height="38" rx="5" fill="currentColor" />
+        <circle cx="18" cy="23" r="6" fill="#EFECEB" />
+        <path d="M8 38c0-9 20-9 20 0z" fill="#EFECEB" />
+        <path d="M33 20h14M33 27h14M33 34h14" stroke="#EFECEB" stroke-width="3" />
+        <circle cx="48" cy="48" r="12" fill="#EFECEB" stroke="currentColor" stroke-width="3" />
+        <path d="m42 48 5 5 8-10" fill="none" stroke="currentColor" stroke-width="3.5" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 64 64">
+        <path d="M18 30V20a14 14 0 0 1 28 0v10" fill="none" stroke="currentColor" stroke-width="5" />
+        <circle cx="32" cy="42" r="19" fill="currentColor" />
+        <circle cx="32" cy="39" r="3.5" fill="#EFECEB" />
+        <rect x="30.5" y="40" width="3" height="10" fill="#EFECEB" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 64 64">
+        <circle cx="32" cy="20" r="14" fill="currentColor" />
+        <path d="M6 56c0-14 12-16 26-16s26 2 26 16z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 64 64">
+        <rect x="4" y="12" width="56" height="40" rx="3" fill="currentColor" />
+        <rect x="12" y="26" width="12" height="9" fill="#EFECEB" />
+        <circle cx="44" cy="25" r="6" fill="#EFECEB" />
+        <path d="M34 42c0-9 20-9 20 0z" fill="#EFECEB" />
+      </symbol>
+      <symbol id="i-head" viewBox="0 0 64 64">
+        <path d="M30 4C14 4 8 16 8 30c0 6 2 10 3 14l-2 6c-1 3 1 5 4 5h8v8h20V46c6-2 10-8 10-16 0-14-9-26-21-26z"
+          fill="currentColor" />
+        <path d="M30 4v10M44 22v14l-8 8" stroke="#EFECEB" stroke-width="3" fill="none" />
+        <circle cx="28" cy="30" r="8" fill="none" stroke="#EFECEB" stroke-width="3" />
+        <circle cx="28" cy="30" r="2.5" fill="#EFECEB" />
+      </symbol>
+      <symbol id="i-persondoc" viewBox="0 0 64 64">
+        <circle cx="20" cy="12" r="10" fill="currentColor" />
+        <path d="M4 34c0-10 8-14 16-14s12 4 12 12l-4 18 4 6H8zM34 26h26v20H34z" fill="currentColor" />
+        <path d="M40 52h14v6H40z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-cal" viewBox="0 0 64 64">
+        <rect x="4" y="10" width="56" height="50" rx="3" fill="currentColor" />
+        <rect x="14" y="2" width="6" height="14" rx="2" fill="currentColor" stroke="#EFECEB" stroke-width="2" />
+        <rect x="44" y="2" width="6" height="14" rx="2" fill="currentColor" stroke="#EFECEB" stroke-width="2" />
+        <g fill="#EFECEB">
+          <rect x="12" y="26" width="8" height="7" />
+          <rect x="24" y="26" width="8" height="7" />
+          <rect x="36" y="26" width="8" height="7" />
+          <rect x="48" y="26" width="6" height="7" />
+          <rect x="12" y="38" width="8" height="7" />
+          <rect x="24" y="38" width="8" height="7" />
+          <rect x="36" y="38" width="8" height="7" />
+          <rect x="12" y="50" width="8" height="6" />
+          <rect x="24" y="50" width="8" height="6" />
+        </g>
+      </symbol>
+      <symbol id="i-fontA" viewBox="0 0 64 64">
+        <path d="M32 4 12 48h8l4-10h16l4 10h8zM27 31l5-13 5 13z" fill="currentColor" />
+        <rect x="8" y="54" width="48" height="6" fill="currentColor" />
+      </symbol>
+      <symbol id="i-docs" viewBox="0 0 64 64">
+        <path d="M6 14h28l6 6v38H6z" fill="currentColor" />
+        <path d="M26 6h22l10 10v30H46" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+        <path d="M12 30h16M12 38h16M12 46h16" stroke="var(--bg,#E4002B)" stroke-width="3" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 64 64">
+        <path d="M32 30C20 20 22 10 29 10c3 0 3 2 3 3 0-1 0-3 3-3 7 0 9 10-3 20z" fill="currentColor" />
+        <path d="M6 20c4 0 8 4 8 12l6 14-2 10H8l-4-14zM58 20c-4 0-8 4-8 12l-6 14 2 10h12l4-14z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 64 64">
+        <rect x="4" y="6" width="56" height="52" rx="6" fill="currentColor" />
+        <g fill="var(--bg,#E4002B)">
+          <rect x="12" y="15" width="18" height="6" rx="2" />
+          <rect x="34" y="15" width="18" height="6" rx="2" />
+          <rect x="12" y="29" width="40" height="6" rx="2" />
+          <rect x="12" y="43" width="8" height="7" />
+          <rect x="24" y="43" width="28" height="6" rx="2" />
+        </g>
+      </symbol>
+      <symbol id="i-clip" viewBox="0 0 64 64">
+        <rect x="8" y="10" width="48" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="4" />
+        <rect x="22" y="3" width="20" height="12" rx="4" fill="currentColor" />
+        <g fill="currentColor">
+          <circle cx="21" cy="30" r="3.5" />
+          <circle cx="21" cy="46" r="3.5" />
+          <rect x="30" y="28" width="18" height="4" rx="2" />
+          <rect x="30" y="44" width="18" height="4" rx="2" />
+        </g>
+      </symbol>
+      <symbol id="i-chev" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="16" fill="#E4002B" />
+        <path d="m8 12 8 8 8-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+      </symbol>
+      <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7C8794" />
+        <stop offset="1" stop-color="#3E4852" />
+      </linearGradient>
+      <linearGradient id="gM" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#B0707C" />
+        <stop offset="1" stop-color="#6E2F3B" />
+      </linearGradient>
+      <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9DB0A6" />
+        <stop offset="1" stop-color="#4F675B" />
+      </linearGradient>
+      <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#C79E6A" />
+        <stop offset="1" stop-color="#7A5530" />
+      </linearGradient>
+      <symbol id="art-cursos" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="200" fill="url(#gC)" />
+        <rect x="60" y="30" width="80" height="50" rx="4" fill="#fff" opacity=".85" />
+        <circle cx="100" cy="95" r="12" fill="#F2D3B8" />
+        <path d="M80 140c0-30 40-30 40 0z" fill="#E4002B" />
+        <g fill="#222" opacity=".75">
+          <circle cx="40" cy="150" r="13" />
+          <circle cx="80" cy="165" r="13" />
+          <circle cx="120" cy="165" r="13" />
+          <circle cx="160" cy="150" r="13" />
+          <path d="M20 200c0-30 40-30 40 0zM60 200c0-25 40-25 40 0zM100 200c0-25 40-25 40 0zM140 200c0-30 40-30 40 0z" />
+        </g>
+      </symbol>
+      <symbol id="art-campanas" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="200" fill="url(#gM)" />
+        <path d="M45 85h35l60-35v100L80 115H45z" fill="#fff" />
+        <rect x="55" y="115" width="22" height="40" rx="6" fill="#fff" />
+        <path d="M155 75c14 15 14 45 0 60M168 62c22 25 22 63 0 88" fill="none" stroke="#fff" stroke-width="7"
+          stroke-linecap="round" />
+      </symbol>
+      <symbol id="art-beneficios" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="200" fill="url(#gB)" />
+        <rect x="50" y="90" width="100" height="75" rx="6" fill="#fff" />
+        <rect x="42" y="68" width="116" height="30" rx="6" fill="#F4F4F4" />
+        <rect x="92" y="68" width="16" height="97" fill="#E4002B" />
+        <path d="M100 68c-30-35-50-5-25 0zM100 68c30-35 50-5 25 0z" fill="#E4002B" />
+      </symbol>
+      <symbol id="art-actividades" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="200" fill="url(#gA)" />
+        <g fill="#F2D3B8">
+          <circle cx="50" cy="70" r="16" />
+          <circle cx="100" cy="55" r="16" />
+          <circle cx="150" cy="70" r="16" />
+        </g>
+        <path d="M25 125c0-35 50-35 50 0zM75 110c0-35 50-35 50 0zM125 125c0-35 50-35 50 0z" fill="#E4002B" />
+        <path d="M40 150l60-25 60 25-60 25z" fill="#fff" opacity=".85" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- ========== P1 INICIO ========== -->
+      <section class="screen active" id="home">
+        <div class="logo-big">
+          <img class="logo" src="file:///C:/Users/TATIS/Documents/UNIVERSIDAD/practicas/Outsourcing%20S.A.S.%20BIC.png"
+            onerror="this.onerror=null;this.src='Outsourcing S.A.S. BIC.png';" alt="Outsourcing S.A.S. BIC">
+        </div>
+        <div class="home-btns">
+          <button class="btn big icon-btn" data-go="v1"><svg>
+              <use href="#i-visit" />
+            </svg>SOY VISITANTE</button>
+          <button class="btn big icon-btn" data-go="c1" style="--bg:#E4002B"><svg>
+              <use href="#i-badge" />
+            </svg>SOY COLABORADOR</button>
+        </div>
+      </section>
+
+      <!-- ========== A1 VISITANTE ========== -->
+      <section class="screen inner" id="v1">
+        <h1>¡HOLA VISITANTE!</h1>
+        <p class="sub">Ingresa tu documento para agilizar tu ingreso o continúa como nuevo visitante</p>
+        <label class="fld"><svg>
+            <use href="#i-idcheck" />
+          </svg>Número de documento</label>
+        <input class="inp kb" data-kb="num" id="v1doc" readonly>
+        <p class="note">Por seguridad, tu sesión se cerrará automáticamente al finalizar o tras un tiempo sin uso.</p>
+        <div class="stack">
+          <button class="btn dark" data-go="v2">VISITANTE NUEVO</button>
+          <button class="btn" id="v1ok">INICIAR</button>
+        </div>
+      </section>
+
+      <!-- ========== A2 VISITANTE NUEVO ========== -->
+      <section class="screen inner" id="v2">
+        <h1>¡BIENVENIDO!</h1>
+        <p class="sub">Completa tus datos</p>
+        <label class="fld"><svg>
+            <use href="#i-user" />
+          </svg>Nombre completo</label>
+        <input class="inp kb" data-kb="abc" readonly>
+        <label class="fld"><svg>
+            <use href="#i-card" />
+          </svg>Número de documento:</label>
+        <input class="inp kb" data-kb="num" readonly>
+        <div class="row"><label class="fld"><svg>
+              <use href="#i-head" />
+            </svg>Motivo de visita:</label>
+          <div class="csel" data-type="motivo"></div>
+        </div>
+        <div class="row"><label class="fld"><svg>
+              <use href="#i-idcheck" />
+            </svg>Área que visita:</label>
+          <div class="csel" data-type="area"></div>
+        </div>
+        <p class="note">Verifica que tu información sea correcta antes de continuar.</p>
+        <div class="stack"><button class="btn" data-modal="visita">SIGUIENTE</button></div>
+      </section>
+
+      <!-- ========== A3 VISITANTE ANTERIOR ========== -->
+      <section class="screen inner" id="v3">
+        <h1>¡HOLA, LAURA DELGADO!</h1>
+        <p class="sub">Confirma tu información y dinos a quién visitas hoy.</p>
+        <div class="fld lbl"><svg>
+            <use href="#i-user" />
+          </svg>Nombre completo: Laura Tatiana Delgado García</div>
+        <div class="fld lbl"><svg>
+            <use href="#i-card" />
+          </svg>Número de documento: **********</div>
+        <div class="row"><label class="fld"><svg>
+              <use href="#i-head" />
+            </svg>Motivo de visita:</label>
+          <div class="csel" data-type="motivo"></div>
+        </div>
+        <div class="row"><label class="fld"><svg>
+              <use href="#i-idcheck" />
+            </svg>Área que visita:</label>
+          <div class="csel" data-type="area"></div>
+        </div>
+        <p class="note">Verifica que tu información sea correcta antes de continuar.</p>
+        <div class="stack"><button class="btn" data-modal="visita">SIGUIENTE</button></div>
+      </section>
+
+      <!-- ========== B1 LOGIN ========== -->
+      <section class="screen inner" id="c1">
+        <h1>¡HOLA COLABORADOR!</h1>
+        <p class="sub">Ingresa tus datos para acceder a tu cuenta</p>
+        <label class="fld"><svg>
+            <use href="#i-idcheck" />
+          </svg>Número de documento</label>
+        <input class="inp kb" data-kb="num" readonly>
+        <label class="fld"><svg>
+            <use href="#i-lock" />
+          </svg>PIN o contraseña</label>
+        <input class="inp kb" data-kb="abc" type="password" readonly>
+        <p class="note">Por seguridad, tu sesión se cerrará automáticamente al finalizar o tras un tiempo sin uso.</p>
+        <div class="stack"><button class="btn" data-go="c2">INICIAR</button></div>
+      </section>
+
+      <!-- ========== B2 MENÚ (DOS HILERAS Y BOTÓN CENTRADO) ========== -->
+      <section class="screen inner nobk" id="c2">
+        <h1>¡HOLA, LAURA DELGADO!</h1>
+        <p class="sub">¿Qué deseas gestionar hoy?</p>
+        <div class="grid">
+          <button class="tile" data-go="docs"><svg>
+              <use href="#i-docs" />
+            </svg>DOCUMENTOS LABORALES</button>
+          <button class="tile" data-go="well"><svg>
+              <use href="#i-heart" />
+            </svg>BIENESTAR Y ACTIVIDADES</button>
+          <button class="tile" data-go="cap"><svg>
+              <use href="#i-docs" />
+            </svg>ASISTENCIA A CAPACITACIONES</button>
+          <button class="tile" data-go="upd"><svg>
+              <use href="#i-list" />
+            </svg>ACTUALIZAR DATOS</button>
+          <button class="tile" data-go="enc"><svg>
+              <use href="#i-clip" />
+            </svg>OPINIÓN Y ENCUESTAS</button>
+        </div>
+        <button class="link" data-go="home">Cerrar sesión / Finalizar</button>
+      </section>
+
+      <!-- ========== DOCUMENTOS (CON CALENDARIO CONTENIDO) ========== -->
+      <section class="screen inner" id="docs">
+        <h1>DOCUMENTOS LABORALES</h1>
+        <div class="row r2"><label class="fld"><svg>
+              <use href="#i-persondoc" />
+            </svg>Escoge tu trámite</label>
+          <div class="pair"><button class="pill on" data-t="Desprendible de nómina">DESPRENDIBLE DE
+              NÓMINA</button><button class="pill" data-t="Certificado laboral">CERTIFICADO LABORAL</button></div>
+        </div>
+        <div class="row r2"><label class="fld"><svg>
+              <use href="#i-cal" />
+            </svg>Elige el periodo:</label>
+          <div class="cal-wrap" id="calPeriodo" data-value="26/11/2026">
+            <div class="cal-btn">
+              <span id="calText">26/11/2026</span>
+              <svg><use href="#i-cal" /></svg>
+            </div>
+            <div class="cal-pop">
+              <div class="cal-hdr">
+                <button type="button" id="calPrev">&lt;</button>
+                <span id="calMonth">Noviembre 2026</span>
+                <button type="button" id="calNext">&gt;</button>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+            </div>
+          </div>
+        </div>
+        <div class="row r2"><label class="fld"><svg>
+              <use href="#i-fontA" />
+            </svg>Formato:</label>
+          <div class="csel" data-type="formato" id="formatoDoc"></div>
+        </div>
+        <p class="note left">Te llegará al correo registrado</p>
+        <div class="stack"><button class="btn" id="docOk">ENVIAR</button></div>
+      </section>
+
+      <!-- ========== BIENESTAR ========== -->
+      <section class="screen inner" id="well">
+        <div class="thumbs">
+          <button data-cat="cursos" class="on"><svg class="art">
+              <use href="#art-cursos" />
+            </svg><span>CURSOS</span></button>
+          <button data-cat="campanas"><svg class="art">
+              <use href="#art-campanas" />
+            </svg><span>CAMPAÑAS</span></button>
+          <button data-cat="beneficios"><svg class="art">
+              <use href="#art-beneficios" />
+            </svg><span>BENEFICIOS</span></button>
+          <button data-cat="actividades"><svg class="art">
+              <use href="#art-actividades" />
+            </svg><span>ACTIVIDADES DE LA SEMANA</span></button>
+        </div>
+        <h1 id="wTitle">CURSOS</h1>
+        <article class="detail">
+          <h2 id="wH"></h2>
+          <div class="dbody">
+            <div>
+              <h3 id="wK"></h3>
+              <p id="wD"></p><small id="wM"></small>
+            </div>
+            <svg id="wImg" class="art">
+              <use href="#art-cursos" />
+            </svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========== CAPACITACIONES ========== -->
+      <section class="screen inner" id="cap">
+        <h1>ASISTENCIA A CAPACITACIONES</h1>
+        <p class="sub">Capacitaciones disponibles hoy. Elige una:</p>
+        <div id="capList"></div>
+        <div class="stack"><button class="btn" id="capOk">CONFIRMAR ASISTENCIA</button></div>
+      </section>
+
+      <!-- ========== ACTUALIZAR DATOS ========== -->
+      <section class="screen inner" id="upd">
+        <h1>ACTUALIZAR DATOS</h1>
+        <label class="fld"><svg>
+            <use href="#i-user" />
+          </svg>Teléfono</label>
+        <input class="inp kb" data-kb="num" value="3105551234" readonly>
+        <label class="fld"><svg>
+            <use href="#i-card" />
+          </svg>Dirección</label>
+        <input class="inp kb" data-kb="abc" value="Cra 15 # 93-20, Bogotá" readonly>
+        <label class="fld"><svg>
+            <use href="#i-docs" />
+          </svg>Correo personal</label>
+        <input class="inp kb" data-kb="abc" value="laura.delgado@correo.com" readonly>
+        <div class="stack"><button class="btn" id="updOk">GUARDAR CAMBIOS</button></div>
+      </section>
+
+      <!-- ========== ENCUESTAS ========== -->
+      <section class="screen inner" id="enc">
+        <h1>OPINIÓN Y ENCUESTAS</h1>
+        <p class="sub">Tu opinión nos ayuda a mejorar cada día:</p>
+        <p class="q">1. ¿Cómo calificas tu experiencia general hoy?</p>
+        <div class="scale" data-q="1">
+          <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button>
+        </div>
+        <p class="q">2. ¿Qué tan ágil fue la atención en el kiosco?</p>
+        <div class="scale" data-q="2">
+          <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button>
+        </div>
+        <div class="stack"><button class="btn" id="encOk">ENVIAR OPINIÓN</button></div>
+      </section>
+
+      <!-- ========== MODAL DE CONFIRMACIÓN ========== -->
+      <div id="modal">
+        <div class="box">
+          <h2 id="mT">¡REGISTRO COMPLETADO!</h2>
+          <p id="mP">Tu ingreso quedó registrado. Pasa a recepción o espera a la persona que visitas según las indicaciones de la sede.</p>
+          <div id="mB">
+            <button class="btn" id="mBtn">FINALIZAR</button>
+          </div>
+          <span id="mC"></span>
+        </div>
+      </div>
+
+      <!-- ========== TECLADO VIRTUAL ========== -->
+      <div id="kbd"></div>
+
+    </div>
+  </div>
+
+  <script>
+    const LOGO_URL = "file:///C:/Users/TATIS/Documents/UNIVERSIDAD/practicas/Outsourcing%20S.A.S.%20BIC.png";
+    const LOGO_FALLBACK = "Outsourcing S.A.S. BIC.png";
+
+    // Escalado automático del stage 1080x1920 a cualquier pantalla
+    const stage = document.getElementById('stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+      stage.style.transform = `scale(${s})`;
+    }
+    window.addEventListener('resize', fit);
+    fit();
+
+    // Inyectar header con imagen de logo y botón regresar en pantallas internas
+    const prevScreen = {
+      v1: 'home', v2: 'v1', v3: 'v1', c1: 'home',
+      docs: 'c2', well: 'c2', cap: 'c2', upd: 'c2', enc: 'c2'
+    };
+    document.querySelectorAll('.screen.inner').forEach(sec => {
+      const hdr = document.createElement('header');
+      hdr.className = 'hdr';
+      hdr.innerHTML = `<img class="logo" src="${LOGO_URL}" onerror="this.onerror=null;this.src='${LOGO_FALLBACK}';" alt="Outsourcing S.A.S. BIC">`;
+      if (!sec.classList.contains('nobk')) {
+        const backBtn = document.createElement('button');
+        backBtn.className = 'back';
+        backBtn.innerHTML = `<svg><use href="#i-back"/></svg>`;
+        backBtn.onclick = () => go(prevScreen[sec.id] || 'home');
+        hdr.appendChild(backBtn);
+      }
+      sec.prepend(hdr);
+    });
+
+    // Navegación entre pantallas
+    function go(id) {
+      closeKbd();
+      closeAllSelects();
+      calWrap.classList.remove('open');
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+    }
+    document.querySelectorAll('[data-go]').forEach(b => {
+      b.addEventListener('click', () => go(b.dataset.go));
+    });
+
+    // Desplegables personalizados compactos
+    const selectData = {
+      motivo: ['Entrevista laboral', 'Reunión comercial', 'Entrega de documentos', 'Soporte técnico', 'Otro'],
+      area: ['Talento Humano', 'Operaciones', 'Tecnología (TI)', 'Gerencia', 'Recepción'],
+      formato: ['pdf', 'docx']
+    };
+
+    function closeAllSelects(except = null) {
+      document.querySelectorAll('.csel.open').forEach(el => {
+        if (el !== except) el.classList.remove('open');
+      });
+    }
+
+    document.querySelectorAll('.csel').forEach(box => {
+      const type = box.dataset.type;
+      const items = selectData[type] || [];
+      const initial = type === 'formato' ? items[0] : 'Selecciona...';
+      box.dataset.value = type === 'formato' ? items[0] : '';
+
+      box.innerHTML = `
+        <div class="csel-btn"><span>${initial}</span><svg><use href="#i-chev"/></svg></div>
+        <div class="csel-menu">
+          ${items.map((opt, idx) => `<div class="csel-opt ${type === 'formato' && idx === 0 ? 'sel' : ''}" data-val="${opt}">${opt}</div>`).join('')}
+        </div>
+      `;
+
+      const btn = box.querySelector('.csel-btn');
+      const label = btn.querySelector('span');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeKbd();
+        calWrap.classList.remove('open');
+        const wasOpen = box.classList.contains('open');
+        closeAllSelects(box);
+        box.classList.toggle('open', !wasOpen);
+      });
+
+      box.querySelectorAll('.csel-opt').forEach(optEl => {
+        optEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const val = optEl.dataset.val;
+          box.dataset.value = val;
+          label.textContent = val;
+          box.querySelectorAll('.csel-opt').forEach(o => o.classList.remove('sel'));
+          optEl.classList.add('sel');
+          box.classList.remove('open');
+        });
+      });
+    });
+
+    // Calendario personalizado ajustado dentro de la pantalla
+    const calWrap = document.getElementById('calPeriodo');
+    const calText = document.getElementById('calText');
+    const calMonth = document.getElementById('calMonth');
+    const calGrid = document.getElementById('calGrid');
+    const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const diasSem = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
+
+    let viewYear = 2026, viewMonth = 10; // Noviembre 2026
+    let selDate = { d: 26, m: 10, y: 2026 };
+
+    function renderCal() {
+      calMonth.textContent = `${meses[viewMonth]} ${viewYear}`;
+      const firstDay = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      let html = diasSem.map(d => `<div class="cal-dow">${d}</div>`).join('');
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isSel = d === selDate.d && viewMonth === selDate.m && viewYear === selDate.y;
+        html += `<button type="button" class="cal-day ${isSel ? 'on' : ''}" data-d="${d}">${d}</button>`;
+      }
+      calGrid.innerHTML = html;
+
+      calGrid.querySelectorAll('.cal-day[data-d]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const d = Number(btn.dataset.d);
+          selDate = { d, m: viewMonth, y: viewYear };
+          const fmtDate = `${String(d).padStart(2, '0')}/${String(viewMonth + 1).padStart(2, '0')}/${viewYear}`;
+          calText.textContent = fmtDate;
+          calWrap.dataset.value = fmtDate;
+          calWrap.classList.remove('open');
+          renderCal();
+        };
+      });
+    }
+
+    calWrap.querySelector('.cal-btn').onclick = (e) => {
+      e.stopPropagation();
+      closeKbd();
+      closeAllSelects();
+      calWrap.classList.toggle('open');
+    };
+
+    document.getElementById('calPrev').onclick = (e) => {
+      e.stopPropagation();
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      renderCal();
+    };
+
+    document.getElementById('calNext').onclick = (e) => {
+      e.stopPropagation();
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCal();
+    };
+
+    renderCal();
+
+    document.addEventListener('click', () => {
+      closeAllSelects();
+      calWrap.classList.remove('open');
+    });
+
+    // Visitante anterior / nuevo
+    document.getElementById('v1ok').onclick = () => {
+      const doc = document.getElementById('v1doc').value.trim();
+      go(doc ? 'v3' : 'v2');
+    };
+
+    // Documentos laborales: selección de trámite
+    let tramiteSel = 'Desprendible de nómina';
+    document.querySelectorAll('#docs .pill').forEach(p => {
+      p.onclick = () => {
+        document.querySelectorAll('#docs .pill').forEach(x => x.classList.remove('on'));
+        p.classList.add('on');
+        tramiteSel = p.dataset.t;
+      };
+    });
+
+    // Bienestar y actividades
+    const wellData = {
+      cursos: {
+        t: 'CURSOS', h: 'EXCEL AVANZADO Y POWER BI', k: 'Modalidad Virtual',
+        d: 'Aprende a crear tableros dinámicos y automatizar reportes en tu área.',
+        m: 'Inicio: Lunes 30 de noviembre\nHorario: 6:00 p.m. a 8:00 p.m.', img: '#art-cursos'
+      },
+      campanas: {
+        t: 'CAMPAÑAS', h: 'SEMANA DE LA SALUD VISUAL', k: 'Jornada Presencial',
+        d: 'Realiza tu tamizaje visual gratuito con nuestros especialistas aliados.',
+        m: 'Lugar: Sala de Bienestar Piso 2\nHorario: 9:00 a.m. a 4:00 p.m.', img: '#art-campanas'
+      },
+      beneficios: {
+        t: 'BENEFICIOS', h: 'CONVENIO GIMNASIOS Y DEPORTE', k: 'Descuento del 40%',
+        d: 'Activa tu plan mensual con tarifa preferencial para ti y tu grupo familiar.',
+        m: 'Aplica presentando tu carné digital\nVigente todo el año', img: '#art-beneficios'
+      },
+      actividades: {
+        t: 'ACTIVIDADES DE LA SEMANA', h: 'PAUSAS ACTIVAS Y TORNEO DE DARDOS', k: 'Viernes Cultural',
+        d: 'Participa por bonos de regalo y comparte un espacio de integración.',
+        m: 'Viernes 4:00 p.m.\nTerraza Principal', img: '#art-actividades'
+      }
+    };
+    function renderWell(cat) {
+      const d = wellData[cat];
+      document.getElementById('wTitle').textContent = d.t;
+      document.getElementById('wH').textContent = d.h;
+      document.getElementById('wK').textContent = d.k;
+      document.getElementById('wD').textContent = d.d;
+      document.getElementById('wM').textContent = d.m;
+      document.querySelector('#wImg use').setAttribute('href', d.img);
+    }
+    renderWell('cursos');
+    document.querySelectorAll('.thumbs button').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.thumbs button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        renderWell(b.dataset.cat);
+      };
+    });
+
+    // Capacitaciones
+    const caps = [
+      { n: 'Seguridad de la Información', h: '10:00 a.m. - Sala 3' },
+      { n: 'Atención al Cliente y Empatía', h: '02:00 p.m. - Auditorio' },
+      { n: 'Prevención de Riesgos Laborales', h: '04:00 p.m. - Sala 1' }
+    ];
+    const capList = document.getElementById('capList');
+    capList.innerHTML = caps.map((c, i) =>
+      `<button class="opt ${i === 0 ? 'on' : ''}">${c.n}<small>${c.h}</small></button>`
+    ).join('');
+    capList.querySelectorAll('.opt').forEach(o => {
+      o.onclick = () => {
+        capList.querySelectorAll('.opt').forEach(x => x.classList.remove('on'));
+        o.classList.add('on');
+      };
+    });
+
+    // Encuestas
+    document.querySelectorAll('.scale').forEach(sc => {
+      sc.querySelectorAll('button').forEach(b => {
+        b.onclick = () => {
+          sc.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+          b.classList.add('on');
+        };
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById('modal');
+    function showModal(title, msg, dest = 'home') {
+      document.getElementById('mT').textContent = title;
+      document.getElementById('mP').textContent = msg;
+      modal.classList.add('show');
+      document.getElementById('mBtn').onclick = () => {
+        modal.classList.remove('show');
+        go(dest);
+      };
+    }
+
+    document.querySelectorAll('[data-modal="visita"]').forEach(b => {
+      b.onclick = () => showModal(
+        '¡REGISTRO COMPLETADO!',
+        'Tu ingreso quedó registrado. Pasa a recepción o espera a la persona que visitas según las indicaciones de la sede.',
+        'home'
+      );
+    });
+
+    document.getElementById('docOk').onclick = () => {
+      const fecha = document.getElementById('calPeriodo').dataset.value;
+      const fmt = document.getElementById('formatoDoc').dataset.value || 'pdf';
+      showModal(
+        '¡DOCUMENTO ENVIADO!',
+        `Tu ${tramiteSel} del periodo ${fecha} en formato ${fmt.toUpperCase()} fue enviado a tu correo registrado.`,
+        'c2'
+      );
+    };
+
+    document.getElementById('capOk').onclick = () => showModal(
+      '¡ASISTENCIA CONFIRMADA!',
+      'Tu cupo ha sido reservado exitosamente para la capacitación seleccionada.',
+      'c2'
+    );
+
+    document.getElementById('updOk').onclick = () => showModal(
+      '¡DATOS ACTUALIZADOS!',
+      'Tu información de contacto se ha guardado correctamente.',
+      'c2'
+    );
+
+    document.getElementById('encOk').onclick = () => showModal(
+      '¡GRACIAS POR TU OPINIÓN!',
+      'Tus respuestas han sido registradas y nos ayudan a seguir mejorando.',
+      'c2'
+    );
+
+    // Teclado virtual
+    const kbd = document.getElementById('kbd');
+    let activeInp = null;
+    const rowsAbc = [
+      ['1','2','3','4','5','6','7','8','9','0'],
+      ['Q','W','E','R','T','Y','U','I','O','P'],
+      ['A','S','D','F','G','H','J','K','L','Ñ'],
+      ['Z','X','C','V','B','N','M','@','.','⌫'],
+      ['ESPACIO', 'LISTO']
+    ];
+    const rowsNum = [
+      ['1','2','3'],
+      ['4','5','6'],
+      ['7','8','9'],
+      ['⌫','0','LISTO']
+    ];
+
+    function openKbd(inp) {
+      closeAllSelects();
+      calWrap.classList.remove('open');
+      if (activeInp) activeInp.classList.remove('focus');
+      activeInp = inp;
+      activeInp.classList.add('focus');
+      const isNum = inp.dataset.kb === 'num';
+      kbd.className = isNum ? 'show num' : 'show';
+      const layout = isNum ? rowsNum : rowsAbc;
+      kbd.innerHTML = layout.map(r => `<div class="kr">${r.map(k => {
+        const cls = k === 'ESPACIO' ? 'w' : (k === 'LISTO' ? 'w r' : '');
+        return `<button class="${cls}" data-k="${k}">${k}</button>`;
+      }).join('')}</div>`).join('');
+
+      kbd.querySelectorAll('button').forEach(b => {
+        b.onclick = () => {
+          const k = b.dataset.k;
+          if (k === 'LISTO') return closeKbd();
+          if (k === '⌫') activeInp.value = activeInp.value.slice(0, -1);
+          else if (k === 'ESPACIO') activeInp.value += ' ';
+          else activeInp.value += k;
+        };
+      });
+    }
+
+    function closeKbd() {
+      if (activeInp) activeInp.classList.remove('focus');
+      activeInp = null;
+      kbd.className = '';
+    }
+
+    document.querySelectorAll('.inp.kb').forEach(inp => {
+      inp.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openKbd(inp);
+      });
+    });
+  </script>
+</body>
+
+</html>
